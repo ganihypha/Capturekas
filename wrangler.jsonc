@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "capturekas-production",
-      "database_id": "local-dev-placeholder"
+      "database_id": "9910f888-d0c7-429d-8c20-ef22fa06ebaa"
     }
   ],
 
@@ -19,7 +19,7 @@
   "kv_namespaces": [
     {
       "binding": "KV",
-      "id": "local-dev-placeholder"
+      "id": "2e591c12dc79416fa23b42ac0c00caf0"
     }
   ],
 
