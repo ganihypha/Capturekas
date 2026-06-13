@@ -1,0 +1,1 @@
+Boot sovereign. Baca BOOT.md di /home/user/webapp, jalankan bash boot.sh, load semua skill + konteks, lalu lapor status dan standby.

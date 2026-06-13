@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+.env
+*.log
+.pm2/
+pids/
+*.tar.gz
+.DS_Store

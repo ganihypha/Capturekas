@@ -1,0 +1,31 @@
+{
+  "name": "capturekas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:sandbox": "wrangler pages dev dist --d1=capturekas-production --local --ip 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "wrangler pages dev dist --d1=capturekas-production --local --ip 0.0.0.0 --port 3000",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name capturekas",
+    "db:migrate:local": "wrangler d1 migrations apply capturekas-production --local",
+    "db:migrate:prod": "wrangler d1 migrations apply capturekas-production",
+    "db:seed": "wrangler d1 execute capturekas-production --local --file=./seed.sql",
+    "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed",
+    "db:console:local": "wrangler d1 execute capturekas-production --local",
+    "test": "curl http://localhost:3000",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@hono/vite-cloudflare-pages": "^0.4.2",
+    "@hono/vite-dev-server": "^0.17.0",
+    "@cloudflare/workers-types": "^4.20250705.0",
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0",
+    "wrangler": "^3.78.0"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "capturekas",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+
+  // D1 — relational. Local dev pakai --local (SQLite otomatis di .wrangler).
+  // CP-0/CP-7: ganti database_id dengan hasil `npx wrangler d1 create capturekas-production`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "capturekas-production",
+      "database_id": "local-dev-placeholder"
+    }
+  ],
+
+  // KV — session, rate-limit, ai-month budget counter.
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "local-dev-placeholder"
+    }
+  ],
+
+  // R2 — foto private (orig/thumb/export). NO public access.
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "capturekas-photos"
+    }
+  ],
+
+  // Workers AI — LLaVA caption id-ID (Capture-not-Generate: teks ONLY).
+  "ai": {
+    "binding": "AI"
+  }
+}
